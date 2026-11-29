@@ -1,0 +1,7 @@
+{
+  "_note": "Config holds env var NAMES only, never keys.",
+  "models": [
+    {"label": "local-ollama-example", "base_url": "http://127.0.0.1:11434/v1", "model": "llama3:70b"},
+    {"label": "cloud-example", "base_url": "https://api.example.com/v1", "model": "some-model", "api_key_env": "EXAMPLE_API_KEY"}
+  ]
+}

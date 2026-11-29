@@ -1,0 +1,51 @@
+{
+  "inkling-2-mini:latest": {
+    "kind": "local (Ollama)",
+    "quantization": "nvfp4 (26.4B params, MLX runner)",
+    "tier": "local",
+    "signed_in": "n/a",
+    "date": "2026-11-28"
+  },
+  "inkling-2-mini-32k:latest": {
+    "kind": "local (Ollama)",
+    "quantization": "nvfp4 (26.4B params, MLX runner)",
+    "tier": "local",
+    "signed_in": "n/a",
+    "date": "2026-11-28"
+  },
+  "llama3:70b": {
+    "kind": "local (Ollama)",
+    "quantization": "Q4_0 (70.6B params, GGUF)",
+    "tier": "local",
+    "signed_in": "n/a",
+    "date": "2026-11-28"
+  },
+  "ChatGPT free web (model not shown)": {
+    "kind": "web UI",
+    "quantization": "n/a",
+    "tier": "free",
+    "signed_in": "yes",
+    "date": "2026-11-28"
+  },
+  "Gemini free web (Auto)": {
+    "kind": "web UI",
+    "quantization": "n/a",
+    "tier": "free",
+    "signed_in": "no (logged out)",
+    "date": "2026-11-28"
+  },
+  "Claude free web (Sonnet 5.5 Medium)": {
+    "kind": "web UI",
+    "quantization": "n/a",
+    "tier": "free",
+    "signed_in": "yes",
+    "date": "2026-11-28"
+  },
+  "Grok free web (Fast)": {
+    "kind": "web UI",
+    "quantization": "n/a",
+    "tier": "free",
+    "signed_in": "yes (fresh throwaway account, private chat)",
+    "date": "2026-11-28"
+  }
+}
