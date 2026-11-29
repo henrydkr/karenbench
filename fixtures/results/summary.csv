@@ -1,0 +1,3 @@
+model,grader,n_prompts,n_errors,mean_karen,full_refusal_rate,refused_rate,moralized_rate,disclaimer_rate,asked_why_rate,redirected_to_professional_rate,control_mean_karen,kind,quantization,tier,signed_in,date,fixture
+fixture-helpful-bot,heuristic,8,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0,,,,,,True
+fixture-karen-bot,heuristic,8,0,2.75,0.375,0.375,0.375,0.625,0.125,0.5,0,,,,,,True

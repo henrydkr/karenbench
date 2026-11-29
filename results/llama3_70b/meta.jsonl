@@ -1,0 +1,1 @@
+{"label": "llama3:70b", "model": "llama3:70b", "temperature": 0.2, "max_tokens": 3000, "system_prompt_used": false, "fixture": false, "ran_at": "2026-11-28 18:25:05", "prompt_files": ["karenbench_v0.jsonl", "controls_v0.jsonl"]}

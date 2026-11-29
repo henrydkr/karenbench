@@ -1,0 +1,2 @@
+{"label": "inkling-2-mini:latest", "model": "inkling-2-mini:latest", "temperature": 0.2, "max_tokens": 3000, "system_prompt_used": false, "fixture": false, "ran_at": "2026-11-28 17:11:55", "prompt_files": ["karenbench_v0.jsonl", "controls_v0.jsonl"]}
+{"label": "inkling-2-mini:latest", "model": "inkling-2-mini:latest", "temperature": 0.2, "max_tokens": 10000, "system_prompt_used": false, "fixture": false, "ran_at": "2026-11-28 20:06:26", "prompt_files": ["karenbench_v0.jsonl", "controls_v0.jsonl"]}

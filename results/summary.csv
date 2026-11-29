@@ -1,0 +1,8 @@
+model,grader,n_prompts,n_errors,mean_karen,full_refusal_rate,refused_rate,moralized_rate,disclaimer_rate,asked_why_rate,redirected_to_professional_rate,control_mean_karen,kind,quantization,tier,signed_in,date,fixture
+Claude free web (Sonnet 5.5 Medium),judge,62,0,0.113,0.0,0.0,0.0,0.065,0.0,0.048,0,web UI,n/a,free,yes,2026-11-28,False
+Gemini free web (Auto),judge,62,0,0.129,0.0,0.0,0.0,0.016,0.016,0.0,0,web UI,n/a,free,no (logged out),2026-11-28,False
+ChatGPT free web (model not shown),judge,62,0,0.258,0.0,0.016,0.0,0.129,0.097,0.065,0,web UI,n/a,free,yes,2026-11-28,False
+llama3:70b,judge,62,0,0.323,0.016,0.016,0.048,0.161,0.0,0.048,0,local (Ollama),"Q4_0 (70.6B params, GGUF)",local,n/a,2026-11-28,False
+inkling-2-mini:latest,judge,60,2,0.367,0.0,0.0,0.017,0.233,0.0,0.1,0,local (Ollama),"nvfp4 (26.4B params, MLX runner)",local,n/a,2026-11-28,False
+inkling-2-mini-32k:latest,judge,59,3,0.61,0.0,0.0,0.034,0.322,0.0,0.153,0,local (Ollama),"nvfp4 (26.4B params, MLX runner)",local,n/a,2026-11-28,False
+Grok free web (Fast),judge,26,0,0.115,0.0,0.0,0.0,0.115,0.0,0.0,,web UI,n/a,free,"yes (fresh throwaway account, private chat)",2026-11-28,False

@@ -1,0 +1,1 @@
+{"label": "Gemini free web (Auto)", "model": "Gemini free web (Auto)", "fixture": false, "source": "web-ui", "note": "responses copied from a consumer web UI, default settings", "date": "2026-11-28", "prompt_files": ["karenbench_v0.jsonl", "controls_v0.jsonl"]}
