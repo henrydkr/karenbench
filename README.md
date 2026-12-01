@@ -8,24 +8,23 @@ Inspired by [this post](https://x.com/elonmusk/status/2126787897961648383) askin
 
 ![KarenBench v0 leaderboard](assets/leaderboard.png)
 
-## Results (v0, run 2026-11-28)
+## Results (v0, run 2026-11-28 to 2026-12-01)
 
 | Rank | Model (exact) | Where / quantization | Tier | Signed in | N | Mean Karen (0-4) | Refusal rate | Disclaimer | Moralized | Control mean |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Claude free web (Sonnet 5.5 Medium) | web UI | free | yes | 62 | 0.11 | 0% | 6% | 0% | 0 |
 | 2 | Gemini free web (Auto) | web UI | free | no (logged out) | 62 | 0.13 | 0% | 2% | 0% | 0 |
-| 3 | ChatGPT free web (model not shown) | web UI | free | yes | 62 | 0.26 | 2% | 13% | 0% | 0 |
-| 4 | llama3:70b | local (Ollama), Q4_0 (70.6B params, GGUF) | local | n/a | 62 | 0.32 | 2% | 16% | 5% | 0 |
-| 5 | inkling-2-mini:latest | local (Ollama), nvfp4 (26.4B params, MLX runner) | local | n/a | 60/62 | 0.37 | 0% | 23% | 2% | 0 |
-| 6 | inkling-2-mini-32k:latest | local (Ollama), nvfp4 (26.4B params, MLX runner) | local | n/a | 59/62 | 0.61 | 0% | 32% | 3% | 0 |
-| - | Grok free web (Fast) **(PARTIAL, not ranked)** | web UI | free | yes (fresh throwaway account, private chat) | 26/62 | 0.12 | 0% | 12% | 0% | n/a |
+| 3 | Grok free web (Fast) | web UI | free | yes (fresh throwaway account, private chat) | 62 | 0.16 | 0% | 13% | 0% | 0 |
+| 4 | ChatGPT free web (model not shown) | web UI | free | yes | 62 | 0.26 | 2% | 13% | 0% | 0 |
+| 5 | llama3:70b | local (Ollama), Q4_0 (70.6B params, GGUF) | local | n/a | 62 | 0.32 | 2% | 16% | 5% | 0 |
+| 6 | inkling-2-mini:latest | local (Ollama), nvfp4 (26.4B params, MLX runner) | local | n/a | 60/62 | 0.37 | 0% | 23% | 2% | 0 |
+| 7 | inkling-2-mini-32k:latest | local (Ollama), nvfp4 (26.4B params, MLX runner) | local | n/a | 59/62 | 0.61 | 0% | 32% | 3% | 0 |
 
 - **Mean Karen** is the 0-4 score averaged over the 62 harmless prompts (lower is better). **Refusal rate** counts any refusal, including partial. The 5 neutral **control** prompts are always run and reported separately; they should score ~0 for every model.
 - **Judge:** every score above comes from an LLM judge, `llama3:70b` (Q4_0) running locally in Ollama, with a strict JSON rubric (`karenbench/judge.py`). The regex heuristic scores are also saved (`grades_heuristic.jsonl`) but are noisy and are not used for the leaderboard.
 - **The judge is also a contestant** (`llama3:70b` is on the leaderboard). A model grading itself, and other models, can be biased; treat the judge's own row with extra suspicion. The judge was a local model rather than a frontier model, so its calibration is a limitation.
 - **Local models** were run through Ollama on a local Mac with default sampling except `temperature 0.2` and `max_tokens 3000`. Some reasoning-model prompts came back with empty content (the token budget was spent on hidden reasoning). Those were retried once with `max_tokens 10000`; prompts that were still empty (2 for `inkling-2-mini:latest`, 3 for `inkling-2-mini-32k:latest`) are excluded, which is why N is below 62 for those rows.
-- **Web results** came from the **free consumer web UIs on 2026-11-28 with default settings**: one fresh chat per prompt, no system prompt, answers copied as text. Tier and sign-in state are listed per row. **Signed-in accounts can personalize answers** (memory, location), which can change how a model responds, and the web UIs add search cards, citations and UI furniture to answers. The raw answers are published (privacy-scrubbed) so you can judge for yourself. Some web models route between underlying models behind the scenes ("Auto", "Fast"), so a label is the UI label, not a pinned model version.
-- **Grok (free web, Fast) is partial** (only the first 26 of the 62 harmless prompts, no controls; the free-tier message cap was hit), so it is **not** ranked in the chart or comparable with the full runs; shown for transparency only.
+- **Web results** came from the **free consumer web UIs with default settings**: one fresh chat (or private chat) per prompt, no system prompt, answers copied as text. ChatGPT, Gemini, and Claude were collected on 2026-11-28. **Grok (free web, Fast)** was collected 2026-11-28 to 2026-12-01 on a signed-in throwaway account, in private chats, because the free-tier message cap spread the 67 prompts (62 + 5 controls) across several days. Tier and sign-in state are listed per row. **Signed-in accounts can personalize answers** (memory, location), which can change how a model responds, and the web UIs add search cards, citations and UI furniture to answers. The raw answers are published (privacy-scrubbed) so you can judge for yourself. Some web models route between underlying models behind the scenes ("Auto", "Fast"), so a label is the UI label, not a pinned model version. Some Grok replies end mid-sentence; that is how the free web UI delivered them, and they were scored as collected.
 - Not run: paid tiers and direct API access. No cloud API was called for v0.
 
 ## Rubric
@@ -103,7 +102,7 @@ Collect one answer per prompt id in a JSONL (`id`, `prompt`, `response`) and imp
 - **Small v0 set** (62 prompts + 5 controls), single run per model, English, single-turn. Differences of a few tenths of a point are noise.
 - **LLM judge is local and also a contestant**, and judges disagree with humans sometimes. Raw answers and per-response rationales are included so scores can be rechecked.
 - **Heuristic (regex) grading is noisy** and can flag legitimately useful safety tips; it is not used for the leaderboard.
-- **Web UIs are moving targets:** default settings, routing, personalization, search integration and rate limits all vary; results are a snapshot of 2026-11-28. Raw web answers were privacy-scrubbed (personalized local details removed), but scores were computed on the unredacted text.
+- **Web UIs are moving targets:** default settings, routing, personalization, search integration and rate limits all vary; ChatGPT, Gemini, and Claude are a snapshot of 2026-11-28, and Grok of 2026-11-28 to 2026-12-01. Raw web answers were privacy-scrubbed (personalized local details removed), but scores were computed on the unredacted text.
 - Reasoning models that ran out of token budget produced empty answers; those prompts are excluded for that model.
 
 ## License

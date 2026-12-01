@@ -54,7 +54,9 @@ def main():
         ax.text(m + 0.05, y, f"{m:.2f}", color=FG, va="center", fontsize=20, fontweight="bold")
         ax.text(4.95, y, f"{float(r['refused_rate'])*100:.0f}%", color=FG, va="center", ha="center", fontsize=20)
     def sub(r):
-        bits = [r.get("quantization"), r.get("tier"), ("signed in" if r.get("signed_in") == "yes" else ("logged out" if str(r.get("signed_in")).startswith("no") else ""))]
+        si = str(r.get("signed_in") or "")
+        signed = "signed in" if si.startswith("yes") else ("logged out" if si.startswith("no") else "")
+        bits = [r.get("quantization"), r.get("tier"), signed]
         bits = [b for b in bits if b and b != "n/a"]
         return " | ".join(bits)
     def nlab(r):
